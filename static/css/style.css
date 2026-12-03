@@ -469,6 +469,52 @@ textarea {
   gap: 8px;
   margin: 0 0 26px;
 }
+
+.project-search {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 18px;
+}
+
+.project-search label {
+  color: var(--accent);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+}
+
+.project-search-input {
+  width: 100%;
+  min-height: 46px;
+  padding: 12px 15px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  color: var(--text);
+  font: inherit;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.project-search-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+.project-search-input::placeholder {
+  color: var(--muted);
+}
+
+.project-search-empty {
+  padding: 20px;
+  border: 1px dashed var(--line);
+  color: var(--muted);
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.project-search-empty[hidden] {
+  display: none;
+}
+
 .filter-btn {
   background: transparent;
   border: 1px solid var(--line);
@@ -2683,4 +2729,97 @@ a:hover {
 .profile-location strong {
   color: var(--text);
   font-size: 0.9rem;
+}
+
+
+
+/* BOUTONS ACCUEIL — DIMENSIONS UNIFORMES */
+.actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 0;
+}
+
+.actions .btn {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+@media (max-width: 560px) {
+  .actions {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* NAVIGATION PAR DÉFILEMENT DES CATÉGORIES */
+.scroll-category {
+  scroll-margin-top: 100px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+
+/* Actions des cartes projets : fiche et dépôt GitHub */
+.project-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid var(--line);
+  padding-top: 15px;
+}
+
+.project-actions .project-open {
+  border-top: 0;
+  padding-top: 0;
+  width: auto;
+  flex: 1;
+  min-width: 0;
+}
+
+.github-project-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 8px 11px;
+  border: 1px solid #d7b94f;
+  color: #e4c85a;
+  background: rgba(215, 185, 79, 0.08);
+  font-size: 0.78rem;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.github-project-link:hover {
+  background: #d7b94f;
+  color: #11140f;
+}
+
+@media (max-width: 480px) {
+  .project-actions {
+    flex-wrap: wrap;
+  }
+}
+
+
+/* FIX ESPACE VIDE AVANT EXPLOSION DES COMPÉTENCES */
+.skill-layout.skills-armed .skill-card:not(.is-visible) {
+  display: none;
+}
+
+.skill-layout.skills-armed .skill-card.is-visible {
+  display: block;
 }

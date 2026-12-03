@@ -9,12 +9,13 @@
     />
     <title>Accueil | Portfolio développeur</title>
     <link rel="stylesheet" href="static/css/style.css" />
+    <script src="static/data/github-projects.js" defer></script>
     <script src="static/js/script.js" defer></script>
   </head>
   <body>
     <header class="site-header">
       <div class="wrap header-inner">
-        <a class="brand" href="index.html"
+        <a class="brand" href="#accueil"
           ><span class="brand-mark">H.</span
           ><span class="brand-name">PORTFOLIO <small>/ DEV</small></span></a
         ><button
@@ -25,16 +26,17 @@
           ☰ MENU
         </button>
         <nav class="nav" aria-label="Navigation principale">
-          <a href="index.html" class="active" aria-current="page">Accueil</a
-          ><a href="profil.html" class="">Profil</a
-          ><a href="competences.html" class="">Compétences</a
-          ><a href="projets.html" class="">Projets</a
-          ><a href="contact.html" class="">Contact</a>
+          <a href="#accueil" class="active" aria-current="location">Accueil</a>
+          <a href="#profil">Profil</a>
+          <a href="#competences">Compétences</a>
+          <a href="#projets">Projets</a>
+          <a href="#contact">Contact</a>
         </nav>
       </div>
     </header>
     <main>
-      <section class="wrap hero">
+      <section class="scroll-category" id="accueil">
+<section class="wrap hero">
         <div>
           <p class="eyebrow">Développement informatique · Zone01 Rouen</p>
           <h1>Comprendre.<br /><span>Construire.</span><br />Progresser.</h1>
@@ -44,11 +46,11 @@
             idées en applications.
           </p>
           <div class="actions">
-            <a class="btn btn-primary" href="projets.html"
+            <a class="btn btn-primary" href="#projets"
               >Explorer mes projets <span>↗</span></a
-            ><a class="btn btn-secondary" href="profil.html"
+            ><a class="btn btn-secondary" href="#profil"
               >Découvrir mon profil</a
-            ><a class="btn btn-tertiary" href="competences.html"
+            ><a class="btn btn-tertiary" href="#competences"
               >Voir mes compétences</a
             >
           </div>
@@ -91,7 +93,7 @@
                 Apprendre par la pratique, comprendre les erreurs et améliorer
                 progressivement les solutions.
               </p>
-              <a class="text-link" href="profil.html">En savoir plus ↗</a>
+              <a class="text-link" href="#profil">En savoir plus ↗</a>
             </article>
             <article class="card">
               <div class="card-top">
@@ -102,7 +104,7 @@
                 Langages, développement web, bases de données, outils de
                 versionnement et environnement Linux.
               </p>
-              <a class="text-link" href="competences.html"
+              <a class="text-link" href="#competences"
                 >Voir les compétences ↗</a
               >
             </article>
@@ -116,7 +118,7 @@
                 Des projets d'école et personnels, de la programmation système
                 aux applications web et à la recherche.
               </p>
-              <a class="text-link" href="projets.html"
+              <a class="text-link" href="#projets"
                 >Parcourir les projets ↗</a
               >
             </article>
@@ -130,7 +132,7 @@
               <p class="eyebrow">Sélection</p>
               <h2 class="section-title">Projets à <span>découvrir.</span></h2>
             </div>
-            <a class="text-link" href="projets.html">Tous les projets ↗</a>
+            <a class="text-link" href="#projets">Tous les projets ↗</a>
           </div>
           <div class="cards">
             <article class="card">
@@ -190,6 +192,655 @@
             </article>
           </div>
         </div>
+      </section>
+      </section>
+
+      <section class="scroll-category" id="profil">
+<section class="wrap page-hero">
+        <p class="eyebrow">01 / Profil</p>
+
+        <h1>
+          Apprendre en faisant.<br /><span>Comprendre en construisant.</span>
+        </h1>
+        <p class="intro">
+          En formation de concepteur développeur d'applications à Zone01 Rouen,
+          je développe mes compétences à travers des projets concrets en
+          programmation, développement web et gestion des données.
+        </p>
+      </section>
+      <section class="section">
+        <div class="wrap content-grid">
+          <article class="panel">
+            <p class="eyebrow">Présentation</p>
+            <h2>Mon approche</h2>
+            <p>
+              Ma démarche consiste à analyser un besoin, décomposer un problème,
+              concevoir une solution, la tester et corriger les erreurs rencontrées.
+              Les projets me permettent de mettre en pratique les notions étudiées
+              et de mieux comprendre le fonctionnement des applications.
+            </p>
+            <p>
+              Je travaille notamment avec Go, Rust et C, ainsi qu'avec des
+              technologies web et des bases de données. J'utilise aussi des outils
+              d'intelligence artificielle comme soutien à l'apprentissage, en
+              vérifiant les solutions proposées et en cherchant à comprendre
+              les choix techniques.
+            </p>
+            <p>
+              À travers mes projets, je renforce ma logique de programmation,
+              ma capacité à résoudre des problèmes et ma compréhension des outils
+              de développement. Ce portfolio présente mon travail, les technologies
+              explorées et ma progression.
+            </p>
+
+            <div class="cv-general-card">
+              <div class="cv-general-content">
+                <p class="eyebrow">Document professionnel</p>
+                <h3>Mon CV général</h3>
+                <p>
+                  Retrouvez mon parcours, ma formation, mes expériences
+                  et mes projets dans mon CV.
+                </p>
+                <a
+                  class="btn btn-primary"
+                  href="static/docs/CV-Hicham-HEE.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Consulter mon CV
+                </a>
+              </div>
+              <a
+                class="cv-general-qr-link"
+                href="static/docs/CV-Hicham-HEE.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Ouvrir le CV général"
+              >
+                <img
+                  class="cv-general-qr"
+                  src="static/img/cv-general-qr.png"
+                  alt="QR code pour consulter mon CV général"
+                  loading="lazy"
+                />
+                <span>Scanner pour ouvrir le CV</span>
+              </a>
+            </div>
+          </article>
+          <div class="principles">
+            <article class="principle">
+              <span class="principle-number">A</span>
+              <div>
+                <h3>Curiosité technique</h3>
+                <p>
+                 Explorer différents langages de programmation,
+                 approfondir leur fonctionnement et comprendre les outils utilisés
+                 pour développer des solutions efficaces. Aller au-delà de la simple utilisation des technologies
+                 en étudiant leur logique, leurs mécanismes internes, les algorithmes et les bonnes pratiques de développement,
+                 afin de renforcer son autonomie technique et sa capacité à résoudre des problèmes complexes.
+                </p>
+              </div>
+            </article>
+            <article class="principle">
+              <span class="principle-number">B</span>
+              <div>
+                <h3>Esprit d'analyse</h3>
+                <p>
+                  Reproduire un problème afin d’identifier précisément son origine,
+                  analyser les causes possibles et tester différentes corrections.
+                  Vérifier les résultats obtenus, comparer les comportements avant et après les modifications et s’assurer
+                  que la solution fonctionne sans introduire de nouvelles erreurs. Développer une approche méthodique du débogage
+                  pour améliorer la fiabilité du code et renforcer ses compétences en résolution de problèmes.
+                </p>
+              </div>
+            </article>
+            <article class="principle">
+              <span class="principle-number">C</span>
+              <div>
+                <h3>Progression continue</h3>
+                <p>
+                  Apprendre de manière continue grâce à l’expérimentation, aux retours d’expérience et à la consultation
+                  de documentation technique. Échanger avec les autres développeurs pour confronter les idées, partager les connaissances et découvrir
+                  différentes approches de résolution. Tirer des enseignements des erreurs, améliorer ses méthodes de travail et progresser collectivement
+                  à travers la collaboration, le partage et la remise en question.
+                </p>
+              </div>
+            </article>
+            <article class="principle">
+              <span class="principle-number">D</span>
+              <div>
+                <h3>Travail collaboratif</h3>
+                <p>
+                  Partager les connaissances, transmettre les bonnes pratiques et contribuer activement à des projets collectifs.
+                  Collaborer avec d’autres développeurs pour concevoir des solutions, échanger des idées et mettre en commun les compétences de chacun.
+                  Participer à la réalisation d’objectifs communs, apprendre du travail en équipe et favoriser une progression collective grâce à l’entraide,
+                  à la communication et au partage d’expérience.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+      </section>
+
+      <section class="scroll-category" id="competences">
+<section class="wrap page-hero">
+        <p class="eyebrow">02 / Compétences</p>
+        <h1>Des outils pour<br /><span>résoudre des problèmes.</span></h1>
+        <p class="intro">
+          Technologies rencontrées dans mes projets de formation et mes
+          expérimentations. Cette page décrit les domaines travaillés, sans
+          attribuer de niveaux de maîtrise non vérifiés.
+        </p>
+      </section>
+      <section class="section">
+        <div class="wrap skills-launcher" data-skills-launcher>
+          <div class="skills-fuse-area" aria-hidden="true">
+            <span class="skills-fuse-label">MÈCHE DE DÉCLENCHEMENT</span>
+            <span class="skills-fuse"></span>
+          </div>
+          <button class="btn btn-primary" type="button" data-skills-ignite>
+            🧨 Allumer la mèche
+          </button>
+          <p class="skills-ignite-status" data-skills-status aria-live="polite">
+            Système prêt · En attente d’allumage
+          </p>
+        </div>
+        <div class="wrap skill-layout">
+          <article class="skill-card">
+            <p class="eyebrow">01 / Programmation</p>
+            <h3>Langages</h3>
+            <div class="tags">
+              <span>Go</span><span>Rust</span><span>C</span><span>Python</span
+              ><span>SQL</span><span>JavaScript</span><span>HTML</span
+              ><span>CSS</span>
+            </div>
+            <p>
+              Développement de fonctionnalités, traitement des données, logique
+              algorithmique, gestion des erreurs et résolution de problèmes.
+            </p>
+          </article>
+          <article class="skill-card">
+            <p class="eyebrow">02 / Applications</p>
+            <h3>Web & API</h3>
+            <div class="tags">
+              <span>net/http</span><span>Actix Web</span><span>Tera</span
+              ><span>HTTP</span><span>REST / JSON</span><span>Reqwest</span
+              ><span>Scraper</span>
+            </div>
+            <p>
+              Création de routes et de handlers, rendu de pages avec des templates,
+              traitement des requêtes HTTP et intégration de données provenant
+              de services externes.
+            </p>
+          </article>
+          <article class="skill-card">
+            <p class="eyebrow">03 / Persistance</p>
+            <h3>Données</h3>
+            <div class="tags">
+              <span>SQLite</span><span>SQLx</span><span>SQL</span
+              ><span>Schémas relationnels</span>
+            </div>
+            <p>
+              Conception de tables relationnelles, écriture de requêtes SQL,
+              stockage des données applicatives et découverte des migrations
+              de base de données.
+            </p>
+          </article>
+          <article class="skill-card">
+            <p class="eyebrow">04 / Environnement</p>
+            <h3>Outils & système</h3>
+            <div class="tags">
+              <span>Git</span><span>Linux</span><span>Docker</span
+              ><span>Shell</span><span>Sockets</span><span>SMTP</span>
+            </div>
+            <p>
+              Suivi des modifications avec Git, utilisation du terminal Linux,
+              configuration d'applications et découverte des communications
+              réseau avec les sockets et SMTP.
+            </p>
+          </article>
+          <article class="skill-card">
+            <p class="eyebrow">05 / Recherche</p>
+            <h3>Moteurs & données web</h3>
+            <div class="tags">
+              <span>TF-IDF</span><span>SearXNG</span><span>Parsing HTML</span
+              ><span>Cache</span>
+            </div>
+            <p>
+              Récupération et extraction de contenus web, traitement de texte,
+              découverte du classement de résultats avec TF-IDF et utilisation
+              de mécanismes de cache.
+            </p>
+          </article>
+          <article class="skill-card">
+            <p class="eyebrow">06 / Développement mobile</p>
+            <h3>Biko — application & backend</h3>
+            <div class="tags">
+              <span>Flutter</span><span>Dart</span><span>Material 3</span>
+              <span>C++20</span><span>Drogon</span><span>PostgreSQL</span>
+              <span>SQL</span><span>Swift</span><span>CMake</span>
+              <span>API HTTP</span>
+            </div>
+            <p>
+              Développement d'une application mobile avec Flutter et Dart,
+              conception d'un backend en C++20 avec Drogon et connexion à
+              PostgreSQL. Organisation du projet iOS avec Swift et gestion
+              de la compilation du backend avec CMake. Le projet est en cours
+              de développement.
+            </p>
+          </article>
+          <article class="skill-card">
+            <p class="eyebrow">06 / IA</p>
+            <h3>IA locale & assistance</h3>
+            <div class="tags">
+              <span>Ollama</span><span>Modèles locaux</span><span>API</span
+              ><span>Prompting</span>
+            </div>
+            <p>
+              Découverte de modèles d'intelligence artificielle exécutés localement,
+              expérimentation avec des API et utilisation de l'IA comme soutien
+              à la recherche et à l'apprentissage.
+            </p>
+          </article>
+        </div>
+        <div class="wrap" style="margin-top: 24px">
+          <p class="notice">
+            Les technologies affichées correspondent aux outils abordés dans les
+            projets. La profondeur d'utilisation varie d'un projet à l'autre et
+            pourra être précisée dans chaque fiche.
+          </p>
+        </div>
+      </section>
+      </section>
+
+      <section class="scroll-category" id="projets">
+<section class="wrap page-hero">
+        <p class="eyebrow">03 / Projets</p>
+        <h1>Du code.<br /><span>Du concret.</span></h1>
+        <p class="intro">
+          Une sélection de projets personnels et de formation. Les fiches
+          mettent en avant les objectifs et les technologies identifiés ;
+          certains projets devront être complétés après vérification de leur
+          dépôt.
+        </p>
+      </section>
+      <section class="section">
+        <div class="wrap">
+          <section class="project-pack" id="project-pack"
+                   aria-label="Ouverture du pack de projets">
+            <p class="eyebrow">PROJECT DROP / 2026</p>
+            <h2>Prêt à découvrir mes <span>projets ?</span></h2>
+            <p class="pack-description">
+              Maintiens le clic sur le pack et fais des mouvements de gauche à droite pour le déballer.
+            </p>
+
+            <div class="pack-art" role="group" tabindex="0" aria-label="Maintiens le clic et fais glisser horizontalement pour ouvrir le pack">
+              <div class="pack-aura"></div>
+              <div class="pack-box">
+                <span class="pack-logo">H.</span>
+                <span class="pack-box-label">PROJECT PACK</span>
+                <span class="pack-box-number">001</span>
+              </div>
+            </div>
+
+
+
+            <div class="pack-progress" aria-label="Progression du déballage">
+              <div class="pack-progress-fill" id="pack-progress-fill"></div>
+            </div>
+            <p class="pack-progress-label" id="pack-progress-label">
+              0 % — MAINTIENS ET FAIS GLISSER ← →
+            </p>
+
+            <p class="pack-status" id="project-pack-status"
+               role="status" aria-live="polite">
+              Un pack contient tous mes projets.
+            </p>
+            <button class="pack-close" id="project-pack-close" type="button" hidden>
+              REFERMER LE PACK <span aria-hidden="true">↙</span>
+            </button>
+
+          </section>
+
+          <div class="project-loot" id="project-loot" hidden>
+          <div class="project-search">
+            <label for="project-search-input">RECHERCHER UN PROJET</label>
+            <input
+              type="search"
+              id="project-search-input"
+              class="project-search-input"
+              placeholder="Nom, technologie, description..."
+              autocomplete="off"
+            >
+          </div>
+          <div class="filter-bar" aria-label="Filtrer les projets">
+            <button class="filter-btn active" data-filter="all">Tous</button
+            ><button class="filter-btn" data-filter="web">Web</button
+            ><button class="filter-btn" data-filter="api">API</button
+            ><button class="filter-btn" data-filter="systems">
+              Système & réseau</button
+            ><button class="filter-btn" data-filter="algorithms">
+              Algorithmes</button
+            ><button class="filter-btn" data-filter="personal">
+              Personnel
+            </button>
+          </div>
+          <div class="cards">
+            <article class="card project-card" data-category="personal web api">
+              <div class="card-top">
+                <span class="card-index">00</span>
+                <span class="tag">Flutter · C++ · En cours</span>
+              </div>
+              <h3>Biko</h3>
+              <p>
+                Application mobile en développement pour acheter, vendre et
+                partager des forfaits téléphoniques, avec un backend dédié.
+              </p>
+              <div class="tags">
+                <span>Flutter</span>
+                <span>Dart</span>
+                <span>C++20</span>
+                <span>Drogon</span>
+                <span>PostgreSQL</span>
+                <span>Swift</span>
+                <span>Docker</span>
+              </div>
+              <a class="text-link project-open" href="projet.html?id=forfait-mobile">
+                Découvrir le projet
+                <span aria-hidden="true">↗</span>
+              </a>
+            </article>
+
+            <article class="card project-card" data-category="personal web">
+              <div class="card-top">
+                <span class="card-index">01</span
+                ><span class="tag">Rust · Web</span>
+              </div>
+              <h3>NOVA</h3>
+              <p>
+                Application de recherche avec interface web, indexation de
+                contenus et organisation des résultats. Le projet explore aussi
+                les templates, les bases SQLite, les requêtes web et des
+                fonctions liées à l’IA locale.
+              </p>
+              <div class="tags">
+                <span>Rust</span><span>Actix</span><span>Web</span
+                ><span>Tera</span><span>SQLite</span><span>SQLx</span
+                ><span>Reqwest</span><span>Scraper</span><span>TF-IDF</span
+                ><span>SearXNG</span><span>Ollama</span>
+              </div>
+              <a class="text-link project-open" href="projet.html?id=nova"
+                >Voir les tâches réalisées et les apprentissages
+                <span aria-hidden="true">↗</span></a
+              >
+            </article>
+            <article class="card project-card" data-category="web">
+              <div class="card-top">
+                <span class="card-index">02</span
+                ><span class="tag">Go · Web</span>
+              </div>
+              <h3>Forum</h3>
+              <p>
+                Forum web avec création de comptes, connexion, sessions,
+                publications, catégories et réactions. Le projet couvre aussi la
+                validation des formulaires, le stockage SQL et la gestion des
+                accès visiteurs.
+              </p>
+              <div class="tags">
+                <span>Go</span><span>net/http</span><span>SQLite</span
+                ><span>HTML</span><span>CSS</span><span>Sessions</span
+                ><span>bcrypt</span><span>SMTP</span>
+              </div>
+              <a class="text-link project-open" href="projet.html?id=forum"
+                >Voir les tâches réalisées et les apprentissages
+                <span aria-hidden="true">↗</span></a
+              >
+            </article>
+            <article class="card project-card" data-category="web api">
+              <div class="card-top">
+                <span class="card-index">03</span
+                ><span class="tag">Go · API</span>
+              </div>
+              <h3>Groupie Tracker</h3>
+              <p>
+                Application s’appuyant sur une API liée aux artistes et aux
+                groupes musicaux, avec affichage de données, filtres et
+                fonctions de géolocalisation.
+              </p>
+              <div class="tags">
+                <span>Go</span><span>API</span><span>HTTP</span><span>JSON</span
+                ><span>HTML</span><span>CSS</span><span>JavaScript</span>
+              </div>
+              <a
+                class="text-link project-open"
+                href="projet.html?id=groupie-tracker"
+                >Voir les tâches réalisées et les apprentissages
+                <span aria-hidden="true">↗</span></a
+              >
+            </article>
+            <article class="card project-card" data-category="systems">
+              <div class="card-top">
+                <span class="card-index">04</span
+                ><span class="tag">C · Réseau</span>
+              </div>
+              <h3>ATM Management System</h3>
+              <p>
+                Projet de gestion en C utilisant les fichiers pour la
+                persistance et des sockets pour expérimenter la communication
+                entre un client et un serveur.
+              </p>
+              <div class="tags">
+                <span>C</span><span>Fichiers</span><span>Sockets</span
+                ><span>Client-serveur</span>
+              </div>
+              <a
+                class="text-link project-open"
+                href="projet.html?id=atm-management-system"
+                >Voir les tâches réalisées et les apprentissages
+                <span aria-hidden="true">↗</span></a
+              >
+            </article>
+            <article
+              class="card project-card"
+              data-category="systems algorithms"
+            >
+              <div class="card-top">
+                <span class="card-index">05</span
+                ><span class="tag">Algorithmes</span>
+              </div>
+              <h3>Push-swap</h3>
+              <p>
+                Projet d’algorithmique autour du tri d’entiers à l’aide de deux
+                piles et d’un ensemble limité d’opérations. Les détails de la
+                version présentée peuvent être adaptés au dépôt final.
+              </p>
+              <div class="tags">
+                <span>Go</span><span>/</span><span>C</span
+                ><span>Algorithmes</span><span>Piles</span><span>Parsing</span>
+              </div>
+              <a class="text-link project-open" href="projet.html?id=push-swap"
+                >Voir les tâches réalisées et les apprentissages
+                <span aria-hidden="true">↗</span></a
+              >
+            </article>
+            <article class="card project-card" data-category="web">
+              <div class="card-top">
+                <span class="card-index">06</span
+                ><span class="tag">Go · Web</span>
+              </div>
+              <h3>ASCII-Art / ASCII-Art-Web</h3>
+              <p>
+                Génération de représentations textuelles à partir de chaînes de
+                caractères et mise en place d’une interface web autour de la
+                génération ASCII.
+              </p>
+              <div class="tags">
+                <span>Go</span><span>HTTP</span><span>Templates</span
+                ><span>Texte</span><span>HTML</span><span>CSS</span>
+              </div>
+              <a class="text-link project-open" href="projet.html?id=ascii-art"
+                >Voir les tâches réalisées et les apprentissages
+                <span aria-hidden="true">↗</span></a
+              >
+            </article>
+            <article class="card project-card" data-category="algorithms">
+              <div class="card-top">
+                <span class="card-index">07</span><span class="tag">Go</span>
+              </div>
+              <h3>Go-Reloaded</h3>
+              <p>
+                Projet de traitement de texte et de transformation de chaînes,
+                avec application de règles précises sur le contenu fourni.
+              </p>
+              <div class="tags">
+                <span>Go</span><span>Traitement de texte</span>
+                <span>Chaînes de caractères</span><span>Parsing</span>
+                <span>Règles de transformation</span><span>Tests</span>
+              </div>
+              <a
+                class="text-link project-open"
+                href="projet.html?id=go-reloaded"
+                >Voir les tâches réalisées et les apprentissages
+                <span aria-hidden="true">↗</span></a
+              >
+            </article>
+            <article class="card project-card" data-category="algorithms">
+              <div class="card-top">
+                <span class="card-index">08</span
+                ><span class="tag">Go</span>
+              </div>
+              <h3>Tetris Optimizer</h3>
+              <p>
+                Projet de formation à détailler à partir du dépôt : objectif,
+                algorithme utilisé, contraintes et résultat attendu restent à
+                confirmer.
+              </p>
+              <div class="tags">
+                <span>Projet</span><span>Zone01</span><span>À</span
+                ><span>documenter</span>
+              </div>
+              <a
+                class="text-link project-open"
+                href="projet.html?id=tetris-optimizer"
+                >Voir les tâches réalisées et les apprentissages
+                <span aria-hidden="true">↗</span></a
+              >
+            </article>
+            <article class="card project-card" data-category="algorithms">
+              <div class="card-top">
+                <span class="card-index">09</span
+                ><span class="tag">Go</span>
+              </div>
+              <h3>Math-Skills</h3>
+              <p>
+                Projet d’analyse de données numériques et de calculs
+                statistiques. Les fonctionnalités exactes sont à confirmer à
+                partir du dépôt.
+              </p>
+              <div class="tags">
+                <span>Statistiques</span><span>Données</span><span>À</span
+                ><span>documenter</span>
+              </div>
+              <a
+                class="text-link project-open"
+                href="projet.html?id=math-skills"
+                >Voir les tâches réalisées et les apprentissages
+                <span aria-hidden="true">↗</span></a
+              >
+            </article>
+          </div>
+          <p class="notice" style="margin-top: 24px">
+            Transparence : les descriptions marquées « à préciser » ne sont pas
+            présentées comme des faits confirmés. Remplace-les par les
+            fonctionnalités exactes après vérification du code source.
+          </p>
+          </div>
+        </div>
+      </section>
+      </section>
+
+      <section class="scroll-category" id="contact">
+<section class="wrap page-hero">
+        <p class="eyebrow">04 / Contact</p>
+        <h1>Parlons de <span>projets.</span></h1>
+        <p class="intro">
+          Pour échanger à propos de développement informatique, de projets
+          collaboratifs ou d’une opportunité professionnelle, tu peux utiliser
+          les coordonnées ci-dessous après les avoir personnalisées.
+        </p>
+      </section>
+      <section class="section">
+        <div class="wrap contact-grid">
+          <div>
+            <p class="eyebrow">Coordonnées</p>
+            <h2 class="section-title">Restons en <span>contact.</span></h2>
+            <p class="section-note">
+              Les champs ci-dessous sont des placeholders à remplacer avant la
+              mise en ligne. Ce portfolio reste séparé du CV.
+            </p>
+            <div class="contact-list" style="margin-top: 24px">
+              <div class="contact-item">
+                <span>Email</span><strong>heehicham2@gmail.com</strong>
+              </div>
+              <div class="contact-item">
+                <span>GitHub</span>
+                <strong>
+                  <a href="https://github.com/gghhhyhhh" target="_blank" rel="noopener noreferrer">
+                    https://github.com/gghhhyhhh
+                  </a>
+                </strong>
+              </div>
+              <div class="contact-item">
+                <span>LinkedIn</span>
+                <strong>
+                  <a href="https://www.linkedin.com/in/hicham-hee-4139003b4/"
+                     target="_blank" rel="noopener noreferrer">
+                    Voir mon profil LinkedIn ↗
+                  </a>
+                </strong>
+              </div>
+              <div class="contact-item">
+                <span>Localisation</span><strong>Rouen · Amiens</strong>
+              </div>
+
+            </div>
+
+
+          </div>
+          <div class="panel">
+            <h2>Envoyer un message</h2>
+            <form class="contact-form" data-contact-form
+              action="https://formspree.io/f/mrpqnvzw" method="POST">
+              <input type="hidden" name="_subject" value="Nouveau message depuis le portfolio">
+              <div class="field">
+                <label for="name">Nom</label
+                ><input id="name" name="name" autocomplete="name" required />
+              </div>
+              <div class="field">
+                <label for="email">Adresse e-mail</label
+                ><input
+                  id="email"
+                  name="email"
+                  type="email"
+                  autocomplete="email"
+                  required
+                />
+              </div>
+              <div class="field">
+                <label for="message">Message</label
+                ><textarea id="message" name="message" required></textarea>
+              </div>
+              <button class="btn btn-primary" type="submit">
+                Envoyer le message ↗
+              </button>
+              <p class="form-note" role="status" aria-live="polite">
+                Ton message sera envoyé directement depuis ce formulaire.
+              </p>
+            </form>
+          </div>
+        </div>
+      </section>
       </section>
     </main>
     <footer class="site-footer">

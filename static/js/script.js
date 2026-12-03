@@ -40,18 +40,215 @@ document.querySelectorAll(".project-card").forEach((card) => {
   });
 });
 const filters = document.querySelectorAll("[data-filter]");
-const projects = document.querySelectorAll("[data-category]");
+
+// Catalogue GitHub : les fiches manuelles restent prioritaires.
+const githubCatalog = window.PORTFOLIO_GITHUB_PROJECTS || { projects: [], languages: [] };
+
+// COMPETENCES GITHUB AUTOMATIQUES
+(() => {
+  const detected = Array.isArray(githubCatalog.languages)
+    ? githubCatalog.languages : [];
+
+  const cards = [...document.querySelectorAll(".skill-card")];
+  const languages = cards.find(
+    card => card.querySelector("h3")?.textContent.trim() === "Langages"
+  );
+  const tools = cards.find(
+    card => card.querySelector("h3")?.textContent.trim() === "Outils & système"
+  );
+
+  if (!languages || !tools) return;
+
+  const toolNames = new Set(["shell", "dockerfile", "makefile", "cmake"]);
+  const existing = new Set(
+    cards.flatMap(card =>
+      [...card.querySelectorAll(".tags span")]
+        .map(tag => tag.textContent.trim().toLowerCase())
+    )
+  );
+
+  detected.forEach(name => {
+    if (typeof name !== "string" || !name.trim()) return;
+
+    const label = name.trim();
+    const key = label.toLowerCase();
+    if (existing.has(key)) return;
+
+    const destination = toolNames.has(key) ? tools : languages;
+    const container = destination.querySelector(".tags");
+    if (!container) return;
+
+    const tag = document.createElement("span");
+    tag.textContent = label;
+    container.appendChild(tag);
+    existing.add(key);
+  });
+})();
+
+
+const manuallyDocumentedRepos = new Set([
+  "ascii-art", "ascii-art-web", "atm-management-system",
+  "biko", "forum", "groupie-tracker", "math-skills",
+  "nova", "tetris-optimizer", "go-reloaded",
+  "botboss", "cv"
+]);
+
+const githubAutoProjects = Object.fromEntries(
+  githubCatalog.projects
+    .filter((project) => project.slug && !manuallyDocumentedRepos.has(project.slug))
+    .map((project) => [project.slug, project])
+);
+
+// Ajout des cartes inconnues sans toucher aux cartes existantes.
+const githubCardsContainer = document.querySelector(".cards");
+
+if (githubCardsContainer) {
+  let nextIndex = githubCardsContainer.querySelectorAll(".project-card").length;
+
+  Object.values(githubAutoProjects).forEach((project) => {
+    const card = document.createElement("article");
+    card.className = "card project-card";
+    card.dataset.category = project.category || "personal";
+
+    const top = document.createElement("div");
+    top.className = "card-top";
+
+    const index = document.createElement("span");
+    index.className = "card-index";
+    index.textContent = String(nextIndex++).padStart(2, "0");
+
+    const label = document.createElement("span");
+    label.className = "tag";
+    label.textContent = (project.tags || []).slice(0, 3).join(" · ");
+
+    top.append(index, label);
+
+    const title = document.createElement("h3");
+    title.textContent = project.title || project.slug;
+
+    const summary = document.createElement("p");
+    summary.textContent = project.summary || "Projet synchronisé depuis GitHub.";
+
+    const tags = document.createElement("div");
+    tags.className = "tags";
+
+    (project.tags || []).forEach((tag) => {
+      const element = document.createElement("span");
+      element.textContent = tag;
+      tags.appendChild(element);
+    });
+
+    const link = document.createElement("a");
+    link.className = "text-link project-open";
+    link.href = `projet.html?id=${encodeURIComponent(project.slug)}`;
+    link.textContent = "Découvrir le projet ↗";
+
+    card.append(top, title, summary, tags, link);
+    githubCardsContainer.appendChild(card);
+  });
+}
+
+// BOUTONS GITHUB SUR LES CARTES PROJETS
+(() => {
+  const available = new Set(
+    (githubCatalog.projects || []).map(project => project.slug)
+  );
+
+  const manualRepos = {
+    "forfait-mobile": ["biko"],
+    "nova": ["nova"],
+    "forum": ["forum"],
+    "groupie-tracker": ["groupie-tracker"],
+    "atm-management-system": ["atm-management-system"],
+    "ascii-art": ["ascii-art", "ascii-art-web"],
+    "go-reloaded": ["go-reloaded"],
+    "tetris-optimizer": ["tetris-optimizer"],
+    "math-skills": ["math-skills"]
+  };
+
+  document.querySelectorAll(".project-card").forEach(card => {
+    const openLink = card.querySelector(".project-open");
+    if (!openLink) return;
+
+    const projectId = new URL(openLink.href, window.location.href)
+      .searchParams.get("id");
+
+    const repos = (manualRepos[projectId] || [projectId])
+      .filter(slug => slug && available.has(slug));
+
+    if (!repos.length) return;
+
+    const actions = document.createElement("div");
+    actions.className = "project-actions";
+
+    openLink.parentNode.insertBefore(actions, openLink);
+    actions.appendChild(openLink);
+
+    repos.forEach((slug, index) => {
+      const link = document.createElement("a");
+      link.className = "text-link github-project-link";
+      link.href = `https://github.com/gghhhyhhh/${encodeURIComponent(slug)}`;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = repos.length > 1
+        ? (index === 0 ? "GitHub Art ↗" : "GitHub Web ↗")
+        : "GitHub ↗";
+
+      actions.appendChild(link);
+    });
+  });
+})();
+
+
+const projects = document.querySelectorAll(".project-card[data-category]");
+const searchInput = document.querySelector("#project-search-input");
+const cardsContainer = document.querySelector(".cards");
+
+const emptyMessage = document.createElement("p");
+emptyMessage.className = "project-search-empty";
+emptyMessage.textContent = "Aucun projet ne correspond à ta recherche.";
+emptyMessage.hidden = true;
+cardsContainer?.insertAdjacentElement("afterend", emptyMessage);
+
+let activeFilter = "all";
+
+function normalizeSearch(value) {
+  return value
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\\u0300-\\u036f]/g, "");
+}
+
+function filterProjects() {
+  const query = normalizeSearch(searchInput?.value.trim() || "");
+  let visibleCount = 0;
+
+  projects.forEach((card) => {
+    const matchesCategory =
+      activeFilter === "all" ||
+      card.dataset.category.split(" ").includes(activeFilter);
+
+    const matchesSearch =
+      !query || normalizeSearch(card.textContent).includes(query);
+
+    card.hidden = !(matchesCategory && matchesSearch);
+
+    if (!card.hidden) visibleCount++;
+  });
+
+  emptyMessage.hidden = visibleCount !== 0;
+}
+
 filters.forEach((button) =>
   button.addEventListener("click", () => {
     filters.forEach((b) => b.classList.remove("active"));
     button.classList.add("active");
-    const filter = button.dataset.filter;
-    projects.forEach((card) => {
-      card.hidden =
-        filter !== "all" && !card.dataset.category.split(" ").includes(filter);
-    });
+    activeFilter = button.dataset.filter;
+    filterProjects();
   }),
 );
+
+searchInput?.addEventListener("input", filterProjects);
 
 // Ouverture interactive du pack : glisser horizontalement pour déchirer.
 const pack = document.querySelector("#project-pack");
@@ -76,7 +273,7 @@ if (pack && packArt && packLoot && packStatus && progressFill && progressLabel &
 
   const rarities = [
     ["legendary", "LÉGENDAIRE"],
-    ["epic", "ÉPIQUE"],
+    ["legendary", "LÉGENDAIRE"],
     ["epic", "ÉPIQUE"],
     ["rare", "RARE"],
     ["rare", "RARE"],
@@ -552,6 +749,21 @@ const projectDetails = {
     note: "Les informations actuelles ne permettent pas de confirmer le contenu exact de GD-Reloaded.",
   },
 };
+
+// Les fiches automatiques complètent les fiches manuelles sans les écraser.
+Object.entries(githubAutoProjects).forEach(([slug, project]) => {
+  if (!projectDetails[slug]) {
+    projectDetails[slug] = {
+      title: project.title || slug,
+      summary: project.summary || "Projet synchronisé depuis GitHub.",
+      tags: project.tags || [],
+      tasks: project.tasks || ["Consulter le dépôt et identifier les fonctionnalités."],
+      learning: project.learning || ["Analyser le code et les technologies utilisées."],
+      note: project.note || "Fiche générée automatiquement depuis les informations publiques GitHub."
+    };
+  }
+});
+
 const detailRoot = document.querySelector("#project-detail-page");
 if (detailRoot) {
   const key = new URLSearchParams(window.location.search).get("id");
@@ -569,6 +781,7 @@ if (detailRoot) {
       "atm-management-system", "push-swap", "ascii-art",
       "go-reloaded", "tetris-optimizer", "math-skills"
     ];
+    projectOrder.push(...Object.keys(githubAutoProjects));
 
     detailRoot.dataset.projectIndex = String(
       Math.max(0, projectOrder.indexOf(key)).toString().padStart(2, "0")
@@ -865,5 +1078,50 @@ if (detailRoot) {
     } else {
       setTimeout(explode, 1250);
     }
+  });
+})();
+
+
+// NAVIGATION ACTIVE PAR DÉFILEMENT
+(() => {
+  const sections = document.querySelectorAll(".scroll-category[id]");
+  const links = document.querySelectorAll('.nav a[href^="#"]');
+
+  if (!sections.length || !links.length) return;
+
+  const activate = (id) => {
+    links.forEach((link) => {
+      const active = link.getAttribute("href") === `#${id}`;
+      link.classList.toggle("active", active);
+
+      if (active) {
+        link.setAttribute("aria-current", "location");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    });
+  };
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      const visible = entries
+        .filter((entry) => entry.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+
+      if (visible.length) activate(visible[0].target.id);
+    },
+    {
+      rootMargin: "-20% 0px -55% 0px",
+      threshold: [0, 0.1, 0.25, 0.5],
+    },
+  );
+
+  sections.forEach((section) => observer.observe(section));
+
+  links.forEach((link) => {
+    link.addEventListener("click", () => {
+      const id = link.getAttribute("href").slice(1);
+      activate(id);
+    });
   });
 })();

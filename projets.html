@@ -9,6 +9,7 @@
     />
     <title>Projets | Portfolio développeur</title>
     <link rel="stylesheet" href="static/css/style.css" />
+    <script src="static/data/github-projects.js" defer></script>
     <script src="static/js/script.js" defer></script>
   </head>
   <body>
@@ -83,6 +84,16 @@
           </section>
 
           <div class="project-loot" id="project-loot" hidden>
+          <div class="project-search">
+            <label for="project-search-input">RECHERCHER UN PROJET</label>
+            <input
+              type="search"
+              id="project-search-input"
+              class="project-search-input"
+              placeholder="Nom, technologie, description..."
+              autocomplete="off"
+            >
+          </div>
           <div class="filter-bar" aria-label="Filtrer les projets">
             <button class="filter-btn active" data-filter="all">Tous</button
             ><button class="filter-btn" data-filter="web">Web</button
