@@ -9,6 +9,8 @@
     />
     <title>Contact | Portfolio développeur</title>
     <link rel="stylesheet" href="static/css/style.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
     <script src="static/js/script.js" defer></script>
   </head>
   <body>
@@ -65,13 +67,24 @@
                 </strong>
               </div>
               <div class="contact-item">
-                <span>Localisation</span><strong>Rouen, France</strong>
+                <span>LinkedIn</span>
+                <strong>
+                  <a href="https://www.linkedin.com/in/hicham-hee-4139003b4/"
+                     target="_blank" rel="noopener noreferrer">
+                    Voir mon profil LinkedIn ↗
+                  </a>
+                </strong>
               </div>
+
             </div>
+
+
           </div>
           <div class="panel">
             <h2>Envoyer un message</h2>
-            <form class="contact-form" data-contact-form>
+            <form class="contact-form" data-contact-form
+              action="https://formspree.io/f/mrpqnvzw" method="POST">
+              <input type="hidden" name="_subject" value="Nouveau message depuis le portfolio">
               <div class="field">
                 <label for="name">Nom</label
                 ><input id="name" name="name" autocomplete="name" required />
@@ -91,12 +104,10 @@
                 ><textarea id="message" name="message" required></textarea>
               </div>
               <button class="btn btn-primary" type="submit">
-                Préparer le message ↗
+                Envoyer le message ↗
               </button>
-              <p class="form-note">
-                Ce formulaire ouvre le logiciel de messagerie de l’utilisateur.
-                Pour un envoi direct depuis le site, il faudra configurer un
-                service côté serveur.
+              <p class="form-note" role="status" aria-live="polite">
+                Ton message sera envoyé directement depuis ce formulaire.
               </p>
             </form>
           </div>

@@ -46,6 +46,43 @@
       </section>
       <section class="section">
         <div class="wrap">
+          <section class="project-pack" id="project-pack"
+                   aria-label="Ouverture du pack de projets">
+            <p class="eyebrow">PROJECT DROP / 2026</p>
+            <h2>Prêt à découvrir mes <span>projets ?</span></h2>
+            <p class="pack-description">
+              Maintiens le clic sur le pack et fais des mouvements de gauche à droite pour le déballer.
+            </p>
+
+            <div class="pack-art" role="group" tabindex="0" aria-label="Maintiens le clic et fais glisser horizontalement pour ouvrir le pack">
+              <div class="pack-aura"></div>
+              <div class="pack-box">
+                <span class="pack-logo">H.</span>
+                <span class="pack-box-label">PROJECT PACK</span>
+                <span class="pack-box-number">001</span>
+              </div>
+            </div>
+
+
+
+            <div class="pack-progress" aria-label="Progression du déballage">
+              <div class="pack-progress-fill" id="pack-progress-fill"></div>
+            </div>
+            <p class="pack-progress-label" id="pack-progress-label">
+              0 % — MAINTIENS ET FAIS GLISSER ← →
+            </p>
+
+            <p class="pack-status" id="project-pack-status"
+               role="status" aria-live="polite">
+              Un pack contient tous mes projets.
+            </p>
+            <button class="pack-close" id="project-pack-close" type="button" hidden>
+              REFERMER LE PACK <span aria-hidden="true">↙</span>
+            </button>
+
+          </section>
+
+          <div class="project-loot" id="project-loot" hidden>
           <div class="filter-bar" aria-label="Filtrer les projets">
             <button class="filter-btn active" data-filter="all">Tous</button
             ><button class="filter-btn" data-filter="web">Web</button
@@ -287,6 +324,7 @@
             présentées comme des faits confirmés. Remplace-les par les
             fonctionnalités exactes après vérification du code source.
           </p>
+          </div>
         </div>
       </section>
     </main>

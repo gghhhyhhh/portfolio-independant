@@ -52,26 +52,240 @@ filters.forEach((button) =>
     });
   }),
 );
+
+// Ouverture interactive du pack : glisser horizontalement pour déchirer.
+const pack = document.querySelector("#project-pack");
+const packArt = pack?.querySelector(".pack-art");
+const packLoot = document.querySelector("#project-loot");
+const packStatus = document.querySelector("#project-pack-status");
+const progressFill = document.querySelector("#pack-progress-fill");
+const progressLabel = document.querySelector("#pack-progress-label");
+const closeButton = document.querySelector("#project-pack-close");
+
+if (pack && packArt && packLoot && packStatus && progressFill && progressLabel && closeButton) {
+  let isDragging = false;
+  let isOpening = false;
+  let packOpened = false;
+  let lastX = 0;
+  let lastDirection = 0;
+  let totalDistance = 0;
+  let directionChanges = 0;
+  let progress = 0;
+
+  const cards = [...packLoot.querySelectorAll(".project-card")];
+
+  const rarities = [
+    ["legendary", "LÉGENDAIRE"],
+    ["epic", "ÉPIQUE"],
+    ["epic", "ÉPIQUE"],
+    ["rare", "RARE"],
+    ["rare", "RARE"],
+    ["epic", "ÉPIQUE"],
+    ["common", "COMMUN"],
+    ["rare", "RARE"],
+    ["common", "COMMUN"],
+    ["common", "COMMUN"],
+  ];
+
+  cards.forEach((card, index) => {
+    const [rarity, label] = rarities[index % rarities.length];
+    card.dataset.rarity = rarity;
+    card.dataset.rarityLabel = label;
+    card.style.setProperty("--reveal-delay", `${index * 300}ms`);
+  });
+
+  function updateProgress() {
+    progress = Math.min(totalDistance / 220, 1);
+
+    progressFill.style.width = `${progress * 100}%`;
+    progressLabel.textContent = `${Math.round(progress * 100)} % — GLISSE POUR OUVRIR`;
+
+    pack.style.setProperty("--tear-progress", progress.toFixed(3));
+
+    if (progress >= 1) {
+      openPack();
+    }
+  }
+
+  function registerMovement(dx) {
+    if (packOpened || isOpening || Math.abs(dx) < 2) return;
+
+    const direction = Math.sign(dx);
+
+    if (lastDirection !== 0 && direction !== lastDirection) {
+      directionChanges++;
+    }
+
+    lastDirection = direction;
+    totalDistance += Math.abs(dx);
+
+    const offset = Math.max(-12, Math.min(12, dx * 0.18));
+    const rotation = Math.max(-4, Math.min(4, dx * 0.055));
+
+    packArt.style.setProperty("--drag-offset", `${offset}px`);
+    packArt.style.setProperty("--drag-rotation", `${rotation}deg`);
+
+    pack.classList.add("is-scrubbing");
+    updateProgress();
+  }
+
+  function stopDragging() {
+    isDragging = false;
+    pack.classList.remove("is-scrubbing");
+
+    packArt.style.setProperty("--drag-offset", "0px");
+    packArt.style.setProperty("--drag-rotation", "0deg");
+  }
+
+  function openPack() {
+    if (packOpened || isOpening) return;
+
+    isOpening = true;
+    isDragging = false;
+
+    pack.classList.remove("is-scrubbing");
+    pack.classList.add("is-opening");
+
+    packStatus.textContent = "Le pack se déchire... découverte en cours !";
+    progressLabel.textContent = "100 % — PACK DÉVERROUILLÉ";
+    progressFill.style.width = "100%";
+
+    packArt.style.setProperty("--tear-progress", "1");
+
+    window.setTimeout(() => {
+      packLoot.hidden = false;
+
+      requestAnimationFrame(() => {
+        packLoot.classList.add("is-revealed");
+        pack.classList.remove("is-opening");
+        pack.classList.add("is-opened");
+
+        packOpened = true;
+        isOpening = false;
+
+        packStatus.textContent = `${cards.length} projets découverts. Choisis une carte !`;
+        closeButton.hidden = false;
+      });
+    }, 850);
+  }
+
+  packArt.addEventListener("pointerdown", (event) => {
+    if (packOpened || isOpening) return;
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+
+    event.preventDefault();
+
+    isDragging = true;
+    lastX = event.clientX;
+
+    pack.classList.add("is-scrubbing");
+    packStatus.textContent = "Fais glisser horizontalement pour ouvrir le pack !";
+
+    try {
+      packArt.setPointerCapture(event.pointerId);
+    } catch {
+      // Certains navigateurs ne permettent pas la capture du pointeur.
+    }
+  });
+
+  packArt.addEventListener("pointermove", (event) => {
+    if (!isDragging || packOpened || isOpening) return;
+
+    const dx = event.clientX - lastX;
+    lastX = event.clientX;
+
+    registerMovement(dx);
+  });
+
+
+  // Refermer le pack et permettre une nouvelle ouverture.
+  closeButton.addEventListener("click", () => {
+    if (!packOpened || isOpening) return;
+
+    packLoot.classList.remove("is-revealed");
+    packLoot.hidden = true;
+
+    pack.classList.remove("is-opened", "is-opening", "is-scrubbing");
+    closeButton.hidden = true;
+
+    packOpened = false;
+    isOpening = false;
+    isDragging = false;
+
+    totalDistance = 0;
+    directionChanges = 0;
+    lastDirection = 0;
+    progress = 0;
+
+    progressFill.style.width = "0%";
+    progressLabel.textContent = "0 % — GLISSE POUR OUVRIR";
+    pack.style.setProperty("--tear-progress", "0");
+
+    packArt.style.setProperty("--drag-offset", "0px");
+    packArt.style.setProperty("--drag-rotation", "0deg");
+
+    packStatus.textContent = "Pack refermé. Tu peux recommencer !";
+  });
+
+  packArt.addEventListener("pointerup", stopDragging);
+  packArt.addEventListener("pointercancel", stopDragging);
+  packArt.addEventListener("lostpointercapture", stopDragging);
+
+  // Accessibilité clavier : les flèches simulent les mouvements horizontaux.
+  packArt.addEventListener("keydown", (event) => {
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+
+    event.preventDefault();
+    registerMovement(event.key === "ArrowRight" ? 130 : -130);
+  });
+}
+
 const year = document.querySelector("[data-year]");
 if (year) year.textContent = new Date().getFullYear();
 const form = document.querySelector("[data-contact-form]");
 if (form) {
-  form.addEventListener("submit", (event) => {
+  const submitButton = form.querySelector('button[type="submit"]');
+  const formNote = form.querySelector(".form-note");
+
+  form.addEventListener("submit", async (event) => {
     event.preventDefault();
+
+    if (submitButton.disabled) return;
+
+    const originalText = submitButton.textContent.trim();
     const data = new FormData(form);
-    const subject = encodeURIComponent(
-      "Contact portfolio - " + data.get("name"),
-    );
-    const body = encodeURIComponent(
-      "Nom : " +
-        data.get("name") +
-        "\nEmail : " +
-        data.get("email") +
-        "\n\n" +
-        data.get("message"),
-    );
-    window.location.href =
-      "mailto:heehicham2@gmail.com?subject=" + subject + "&body=" + body;
+
+    submitButton.disabled = true;
+    submitButton.textContent = "Envoi en cours...";
+    formNote.textContent = "Ton message est en cours d'envoi.";
+    formNote.dataset.state = "sending";
+
+    try {
+      const response = await fetch(form.action, {
+        method: "POST",
+        body: data,
+        headers: { Accept: "application/json" },
+      });
+
+      if (!response.ok) {
+        const result = await response.json().catch(() => ({}));
+        throw new Error(
+          result.errors?.map((error) => error.message).join(", ") ||
+          "Impossible d'envoyer le message."
+        );
+      }
+
+      form.reset();
+      formNote.textContent = "Message envoyé avec succès ! Merci pour ton contact.";
+      formNote.dataset.state = "success";
+    } catch (error) {
+      formNote.textContent =
+        error.message || "Une erreur est survenue. Réessaie dans un instant.";
+      formNote.dataset.state = "error";
+    } finally {
+      submitButton.disabled = false;
+      submitButton.textContent = originalText;
+    }
   });
 }
 
@@ -350,6 +564,21 @@ if (detailRoot) {
       '<li><a href="projets.html">Retourner à la liste des projets</a></li>';
     document.querySelector("#project-learning").replaceChildren();
   } else {
+    const projectOrder = [
+      "forfait-mobile", "nova", "forum", "groupie-tracker",
+      "atm-management-system", "push-swap", "ascii-art",
+      "go-reloaded", "tetris-optimizer", "math-skills"
+    ];
+
+    detailRoot.dataset.projectIndex = String(
+      Math.max(0, projectOrder.indexOf(key)).toString().padStart(2, "0")
+    );
+    detailRoot.dataset.projectName = project.title;
+
+    requestAnimationFrame(() => {
+      detailRoot.classList.add("is-ready");
+    });
+
     document.title = project.title + " | Portfolio développeur";
     document.querySelector("#project-title").textContent = project.title;
     document.querySelector("#project-summary").textContent = project.summary;
@@ -359,16 +588,282 @@ if (detailRoot) {
       el.textContent = tag;
       tags.appendChild(el);
     });
-    const fillList = (selector, items) => {
+    const typeList = async (selector, items) => {
       const list = document.querySelector(selector);
-      items.forEach((item) => {
+      const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches;
+
+      for (const item of items) {
         const li = document.createElement("li");
-        li.textContent = item;
         list.appendChild(li);
-      });
+
+        if (reducedMotion) {
+          li.textContent = item;
+          continue;
+        }
+
+        for (const character of item) {
+          li.textContent += character;
+          await new Promise((resolve) => setTimeout(resolve, 14));
+        }
+
+        await new Promise((resolve) => setTimeout(resolve, 250));
+      }
     };
-    fillList("#project-tasks", project.tasks);
-    fillList("#project-learning", project.learning);
+
+    typeList("#project-tasks", project.tasks);
+    typeList("#project-learning", project.learning);
     document.querySelector("#project-note").textContent = project.note;
   }
 }
+
+
+// R6 RADAR — CONTACT
+(() => {
+  const toggle = document.querySelector("[data-radar-toggle]");
+  const panel = document.querySelector("[data-radar-panel]");
+
+  if (!toggle || !panel) return;
+
+  let radarMap = null;
+  let locating = false;
+
+  const caption = panel.querySelector(".radar-caption");
+  const status = panel.querySelector(".radar-status");
+
+  function showLocationError(message) {
+    caption.textContent = message;
+    status.textContent = "● POSITION NON DISPONIBLE";
+  }
+
+  function createRadar(latitude, longitude) {
+    // Arrondi des coordonnées : aucune position exacte n'est utilisée sur la carte.
+    const approximate = [
+      Math.round(latitude * 100) / 100,
+      Math.round(longitude * 100) / 100
+    ];
+
+    caption.textContent = "POSITION APPROXIMATIVE · COORDONNÉES ARRONDIES";
+    status.textContent = "● ZONE APPROXIMATIVE DÉTECTÉE";
+
+    radarMap = L.map("contact-radar-map", {
+      zoomControl: true,
+      scrollWheelZoom: false
+    }).setView(approximate, 11);
+
+    L.tileLayer(
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+      {
+        attribution: "Tiles © Esri",
+        maxZoom: 19
+      }
+    ).addTo(radarMap);
+
+    // Grand périmètre autour de la position arrondie.
+    L.circle(approximate, {
+      radius: 3500,
+      color: "#55e58b",
+      weight: 2,
+      opacity: 0.9,
+      fillColor: "#55e58b",
+      fillOpacity: 0.12
+    }).addTo(radarMap);
+
+    const signal = L.divIcon({
+      className: "radar-map-marker",
+      html: '<span class="radar-marker-pulse"></span>',
+      iconSize: [24, 24],
+      iconAnchor: [12, 12]
+    });
+
+    L.marker(approximate, { icon: signal })
+      .addTo(radarMap)
+      .bindTooltip("ZONE APPROXIMATIVE — POSITION ARRONDIE");
+
+    setTimeout(() => radarMap.invalidateSize(), 150);
+  }
+
+  function locateDevice() {
+    if (locating || radarMap) return;
+
+    if (!window.L) {
+      showLocationError("ERREUR : SYSTÈME CARTOGRAPHIQUE INDISPONIBLE.");
+      return;
+    }
+
+    if (!navigator.geolocation) {
+      showLocationError("GÉOLOCALISATION NON PRISE EN CHARGE PAR CE NAVIGATEUR.");
+      return;
+    }
+
+    locating = true;
+    caption.textContent = "DEMANDE D'AUTORISATION DE LOCALISATION...";
+    status.textContent = "● RECHERCHE DE POSITION";
+
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        locating = false;
+        createRadar(
+          position.coords.latitude,
+          position.coords.longitude
+        );
+      },
+      (error) => {
+        locating = false;
+
+        if (error.code === error.PERMISSION_DENIED) {
+          showLocationError("LOCALISATION REFUSÉE : AUCUNE POSITION AFFICHÉE.");
+        } else if (error.code === error.TIMEOUT) {
+          showLocationError("DÉLAI DÉPASSÉ : POSITION NON DISPONIBLE.");
+        } else {
+          showLocationError("IMPOSSIBLE DE DÉTECTER LA POSITION DE CET APPAREIL.");
+        }
+      },
+      {
+        enableHighAccuracy: false,
+        timeout: 12000,
+        maximumAge: 60000
+      }
+    );
+  }
+
+  toggle.addEventListener("click", () => {
+    const opening = panel.hidden;
+
+    panel.hidden = !opening;
+    toggle.setAttribute("aria-expanded", String(opening));
+    toggle.textContent = opening
+      ? "DÉSACTIVER LE RADAR"
+      : "ACTIVER LE RADAR ↗";
+
+    if (opening) {
+      if (radarMap) {
+        setTimeout(() => radarMap.invalidateSize(), 100);
+      } else {
+        locateDevice();
+      }
+    }
+  });
+})();
+
+
+// PROFIL — EFFET TERMINAL
+(() => {
+  const profile = document.querySelector(".page-hero");
+  const content = document.querySelector(".content-grid");
+
+  if (!profile || !content) return;
+
+  const paragraphs = [
+    ...document.querySelectorAll(
+      ".page-hero .intro, " +
+      ".content-grid .panel > p:not(.eyebrow), " +
+      ".principle p, " +
+      ".section-alt .section-note"
+    )
+  ];
+
+  const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  if (reducedMotion) return;
+
+  const typeText = async (element) => {
+    const original = element.textContent.replace(/\s+/g, " ").trim();
+
+    if (!original) return;
+
+    element.textContent = "";
+
+    for (const character of original) {
+      element.textContent += character;
+      await new Promise(resolve => setTimeout(resolve, 14));
+    }
+  };
+
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+
+        observer.unobserve(entry.target);
+        typeText(entry.target);
+      });
+    }, { threshold: 0.15 });
+
+    paragraphs.forEach(paragraph => observer.observe(paragraph));
+  } else {
+    paragraphs.forEach(paragraph => typeText(paragraph));
+  }
+})();
+
+// SKILLS — MÈCHE, EXPLOSION ET APPARITION DES CARTES
+(() => {
+  const launcher = document.querySelector("[data-skills-launcher]");
+  const button = document.querySelector("[data-skills-ignite]");
+  const status = document.querySelector("[data-skills-status]");
+  const layout = document.querySelector(".skill-layout");
+
+  if (!launcher || !button || !status || !layout) return;
+
+  const cards = [...layout.querySelectorAll(".skill-card")];
+  if (!cards.length) return;
+
+  const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  layout.classList.add("skills-armed");
+
+  let running = false;
+  let completed = false;
+
+  button.addEventListener("click", () => {
+    if (running) return;
+
+    if (completed) {
+      cards.forEach(card => card.classList.remove("is-visible"));
+      launcher.classList.remove("is-exploded");
+      button.textContent = "🧨 Allumer la mèche";
+      status.textContent = "Système prêt · En attente d’allumage";
+      completed = false;
+    }
+
+    running = true;
+    button.disabled = true;
+    launcher.classList.add("is-burning");
+    status.textContent = "Mèche allumée · Déclenchement en cours...";
+
+    const explode = () => {
+      launcher.classList.remove("is-burning");
+      launcher.classList.add("is-exploded");
+      status.textContent = "BOUM ! Déploiement des compétences...";
+
+      cards.forEach((card, index) => {
+        setTimeout(() => {
+          card.classList.add("is-visible");
+
+          if (index === cards.length - 1) {
+            setTimeout(() => {
+              running = false;
+              completed = true;
+              button.disabled = false;
+              button.textContent = "↻ Recommencer l’explosion";
+              status.textContent =
+                "Déploiement terminé · Toutes les compétences sont affichées";
+              launcher.classList.remove("is-exploded");
+            }, 600);
+          }
+        }, index * 145);
+      });
+    };
+
+    if (reducedMotion) {
+      explode();
+    } else {
+      setTimeout(explode, 1250);
+    }
+  });
+})();
