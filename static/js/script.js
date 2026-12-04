@@ -90,7 +90,7 @@ const manuallyDocumentedRepos = new Set([
   "ascii-art", "ascii-art-web", "atm-management-system",
   "biko", "forum", "groupie-tracker", "math-skills",
   "nova", "tetris-optimizer", "go-reloaded",
-  "botboss", "cv"
+  "botboss", "cv", "push-swap"
 ]);
 
 const githubAutoProjects = Object.fromEntries(
@@ -162,6 +162,7 @@ if (githubCardsContainer) {
     "atm-management-system": ["atm-management-system"],
     "ascii-art": ["ascii-art", "ascii-art-web"],
     "go-reloaded": ["go-reloaded"],
+    "push-swap": ["push-swap"],
     "tetris-optimizer": ["tetris-optimizer"],
     "math-skills": ["math-skills"]
   };
